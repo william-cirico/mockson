@@ -1,0 +1,28 @@
+{
+  "users": {
+    "$data": [
+      { "id": 1, "username": "Ada", "password": "123456", "role": "admin" },
+      { "id": 2, "username": "Linus", "password": "123456", "role": "user" }
+    ],
+    "$auth": {
+      "public": ["GET"],
+      "roles": {
+        "admin": ["*"]
+      }
+    }
+  },
+  "posts": {
+    "$data": [
+      { "id": 1, "title": "Hello", "userId": 1 },
+      { "id": 2, "title": "World", "userId": 2 }
+    ],
+    "$auth": {
+      "ownerField": "userId",
+      "roles": {
+        "admin": ["*"],
+        "user": ["GET", "POST", "PUT?own", "PATCH?own", "DELETE?own"]
+      }
+    }
+  },
+  "publications": [{ "id": 1, "title": "Open access" }]
+}
